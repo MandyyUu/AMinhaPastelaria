@@ -1,0 +1,111 @@
+html {
+  font-size: 14px;
+  position: relative;
+  min-height: 100%;
+}
+
+@media (min-width: 768px) {
+  html { font-size: 16px; }
+}
+
+body {
+  margin-bottom: 70px;
+  background-color: #fff7fa;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.box-shadow {
+  box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .08);
+}
+
+.navbar-brand {
+  color: #b92769 !important;
+  font-weight: bold;
+}
+
+.logo {
+  width: 42px;
+  height: 42px;
+  margin-right: 8px;
+  object-fit: contain;
+}
+
+.nav-link {
+  color: #333 !important;
+  border-bottom: 3px solid transparent;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #b92769 !important;
+  border-bottom-color: #ef78ad;
+}
+
+.titulo-personalizado {
+  color: #b92769;
+  border-bottom: 2px solid #b92769;
+  padding-bottom: 8px;
+  font-weight: bold;
+}
+
+.logo-inicio {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+}
+
+.imagem-sobre {
+  width: 220px;
+  max-width: 100%;
+}
+
+.alert-rosa,
+.fundo-rosa {
+  background-color: #f9d6e5;
+  border-color: #f1a9c8;
+  color: #702243;
+}
+
+.btn-pastelaria {
+  color: white;
+  background-color: #b92769;
+  border-color: #b92769;
+}
+
+.btn-pastelaria:hover {
+  color: white;
+  background-color: #922052;
+  border-color: #922052;
+}
+
+.card {
+  border-color: #efc4d6;
+}
+
+.produto-icone {
+  padding: 25px;
+  background-color: #fde8f0;
+  font-size: 70px;
+  text-align: center;
+}
+
+.produto-card strong {
+  color: #b92769;
+}
+
+.footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  line-height: 60px;
+  background-color: white;
+}
+
+.footer a { color: #b92769; }
+
+.btn:focus,
+.form-control:focus,
+.form-select:focus {
+  box-shadow: 0 0 0 .2rem rgba(185, 39, 105, .2);
+  border-color: #d75e94;
+}

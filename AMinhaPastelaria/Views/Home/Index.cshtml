@@ -1,0 +1,24 @@
+@{
+    ViewData["Title"] = "Início";
+}
+
+<div class="text-center">
+    <img src="~/imagens/logotipo.png" alt="Logótipo A Minha Pastelaria" class="logo-inicio" />
+    <h1 class="titulo-personalizado">Bem-vindo à Minha Pastelaria</h1>
+    <p class="lead">Sabores tradicionais, preparados diariamente com carinho.</p>
+</div>
+
+<div class="alert alert-rosa mt-4">
+    <h4>Destaque da semana</h4>
+    <p class="mb-0">Venha provar os nossos pastéis de nata, acabados de sair do forno!</p>
+</div>
+
+<div class="row mt-4 g-4">
+    <div class="col-md-4"><div class="card h-100"><div class="card-body"><h5 class="card-title">Pastelaria artesanal</h5><p class="card-text">Doces preparados com receitas tradicionais portuguesas.</p></div></div></div>
+    <div class="col-md-4"><div class="card h-100"><div class="card-body"><h5 class="card-title">Pão fresco</h5><p class="card-text">Produção diária com ingredientes cuidadosamente selecionados.</p></div></div></div>
+    <div class="col-md-4"><div class="card h-100"><div class="card-body"><h5 class="card-title">Bolos personalizados</h5><p class="card-text">Encomendas para aniversários e outras ocasiões especiais.</p></div></div></div>
+</div>
+
+<div class="text-center mt-4">
+    <a class="btn btn-pastelaria" asp-controller="Produtos" asp-action="Index">Ver os nossos produtos</a>
+</div>
