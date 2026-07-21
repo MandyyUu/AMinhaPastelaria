@@ -1,0 +1,16 @@
+bin/
+obj/
+
+# Visual Studio / Rider / VS Code
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+
+# Local environment and logs
+.env
+.env.*
+!.env.example
+*.log
+

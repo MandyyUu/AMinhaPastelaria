@@ -1,0 +1,13 @@
+.git
+.gitignore
+.dockerignore
+bin
+obj
+.vs
+.idea
+.vscode
+*.user
+*.suo
+*.log
+.env*
+
