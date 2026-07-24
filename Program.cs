@@ -20,7 +20,8 @@ builder.Services.AddIdentity<IdentityUser, IdentityRole>(options =>
     options.Password.RequireUppercase = false;
     options.SignIn.RequireConfirmedEmail = true;
     options.User.RequireUniqueEmail = true;
- })
+ }
+)
 .AddEntityFrameworkStores<ApplicationDbContext>();
 
 builder.Services.ConfigureApplicationCookie(options =>
@@ -34,6 +35,21 @@ builder.Services.AddScoped<IEmailSender, EmailSender>();
 builder.Services.AddControllersWithViews();
  
 var app = builder.Build();
+
+// Executar migrations automaticamente ao arrancar
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    try
+    {
+        dbContext.Database.Migrate();
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"Erro ao executar migrations: {ex.Message}");
+        throw;
+    }
+}
  
 if (!app.Environment.IsDevelopment())
 {
@@ -55,3 +71,4 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}");
  
 app.Run();
+
