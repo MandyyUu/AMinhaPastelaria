@@ -34,6 +34,22 @@ builder.Services.AddScoped<IEmailSender, EmailSender>();
 builder.Services.AddControllersWithViews();
  
 var app = builder.Build();
+
+// Automatically run database migrations on startup
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    try
+    {
+        dbContext.Database.Migrate();
+        Console.WriteLine("Database migrations executed successfully.");
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"Error executing migrations: {ex.Message}");
+        throw;
+    }
+}
  
 if (!app.Environment.IsDevelopment())
 {
