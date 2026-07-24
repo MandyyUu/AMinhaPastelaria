@@ -1,0 +1,16 @@
+@{
+    ViewData["Title"] = "Fazer pedido";
+    var returnUrl = Url.Action("Index", "Pedidos");
+}
+
+<div class="card acesso-bloqueado mx-auto mt-5">
+    <div class="card-body text-center p-4 p-md-5">
+        <div class="acesso-bloqueado-icone" aria-hidden="true">🔒</div>
+        <h1 class="titulo-personalizado d-inline-block">Área de pedidos bloqueada</h1>
+        <p class="mt-4 mb-4">Para fazer um pedido, inicie sessão. Se ainda não tem conta, registe-se gratuitamente.</p>
+        <div class="d-flex justify-content-center gap-2 flex-wrap">
+            <a class="btn btn-pastelaria" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@returnUrl">Iniciar sessão</a>
+            <a class="btn btn-outline-pastelaria" asp-controller="Account" asp-action="Register">Criar conta</a>
+        </div>
+    </div>
+</div>

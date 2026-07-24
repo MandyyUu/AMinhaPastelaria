@@ -1,39 +1,57 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using Login.Data;
+using Login.Services;
+  
 var builder = WebApplication.CreateBuilder(args);
-
-// Railway provides the public listening port through the PORT variable.
-// Locally, keep the ports defined in Properties/launchSettings.json.
-var port = Environment.GetEnvironmentVariable("PORT");
-if (!string.IsNullOrWhiteSpace(port))
+ 
+// 1. Configurar DbContext com SQLite
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseSqlite(connectionString));
+ 
+// 2. Registar os serviços do Identity
+builder.Services.AddIdentity<IdentityUser, IdentityRole>(options =>
 {
-    builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
-}
+    // Regras simplificadas para facilitações em ambiente de aula
+    options.Password.RequireDigit = false;
+    options.Password.RequiredLength = 4;
+    options.Password.RequireNonAlphanumeric = false;
+    options.Password.RequireUppercase = false;
+    options.SignIn.RequireConfirmedEmail = true;
+    options.User.RequireUniqueEmail = true;
+ })
+.AddEntityFrameworkStores<ApplicationDbContext>();
+
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Account/Login";
+});
+
+// 3. Registar o serviço de Email
+builder.Services.AddScoped<IEmailSender, EmailSender>();
 
 builder.Services.AddControllersWithViews();
-
+ 
 var app = builder.Build();
-
+ 
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
 }
-
-// Railway terminates HTTPS at its proxy; redirect locally only, where the
-// development HTTPS endpoint is available.
-if (app.Environment.IsDevelopment())
-{
-    app.UseHttpsRedirection();
-}
+ 
+app.UseHttpsRedirection();
+app.UseStaticFiles();
+ 
 app.UseRouting();
-
+ 
+// 3. ATENÇÃO À ORDEM: Autenticação ANTES da Autorização
+app.UseAuthentication();
 app.UseAuthorization();
-
-app.MapStaticAssets();
-
+ 
 app.MapControllerRoute(
-    name: "rota-padrao",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
-    .WithStaticAssets();
-
-
+    name: "default",
+    pattern: "{controller=Home}/{action=Index}/{id?}");
+ 
 app.Run();

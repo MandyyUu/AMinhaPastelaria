@@ -1,0 +1,44 @@
+@model Login.ViewModels.LoginViewModel
+
+@{
+
+    ViewData["Title"] = "Iniciar Sessão";
+
+}
+ 
+<div class="row justify-content-center mt-5">
+<div class="col-md-4">
+<h2 class="text-center">@ViewData["Title"]</h2>
+@if (!string.IsNullOrWhiteSpace(ViewData["ReturnUrl"]?.ToString()))
+{
+    <div class="alert alert-rosa" role="alert">
+        Esta área está bloqueada e é exclusiva para clientes com sessão iniciada. Inicie sessão ou <a asp-action="Register">crie uma conta</a> para continuar.
+    </div>
+}
+<form asp-action="Login" method="post">
+<input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+<div asp-validation-summary="All" class="text-danger mb-3"></div>
+ 
+            <div class="mb-3">
+<label asp-for="Email" class="form-label"></label>
+<input asp-for="Email" class="form-control" />
+<span asp-validation-for="Email" class="text-danger"></span>
+</div>
+ 
+            <div class="mb-3">
+<label asp-for="Password" class="form-label"></label>
+<input asp-for="Password" class="form-control" />
+<span asp-validation-for="Password" class="text-danger"></span>
+</div>
+ 
+            <div class="mb-3 form-check">
+<input asp-for="RememberMe" class="form-check-input" />
+<label asp-for="RememberMe" class="form-check-label"></label>
+</div>
+ 
+            <button type="submit" class="btn btn-success w-100">Entrar</button>
+</form>
+<p class="text-center mt-3 mb-0">Ainda não tem conta? <a asp-action="Register">Registe-se</a>.</p>
+</div>
+</div>
+ 

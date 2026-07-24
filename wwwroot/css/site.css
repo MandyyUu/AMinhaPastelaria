@@ -78,8 +78,34 @@ body {
   border-color: #922052;
 }
 
+.btn-outline-pastelaria {
+  color: #b92769;
+  background-color: white;
+  border-color: #b92769;
+}
+
+.btn-outline-pastelaria:hover {
+  color: white;
+  background-color: #b92769;
+  border-color: #b92769;
+}
+
+.acesso-bloqueado {
+  max-width: 620px;
+  border-top: 4px solid #b92769;
+}
+
+.acesso-bloqueado-icone {
+  font-size: 3rem;
+  margin-bottom: .75rem;
+}
+
 .card {
   border-color: #efc4d6;
+}
+
+.perfil-card {
+  border-top: 4px solid #b92769;
 }
 
 .produto-icone {

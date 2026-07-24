@@ -1,0 +1,32 @@
+@model PedidoViewModel
+@{
+    ViewData["Title"] = "Fazer pedido";
+}
+
+<h1 class="titulo-personalizado">Fazer pedido</h1>
+<p>Escolha o produto e indique quando pretende levantá-lo.</p>
+
+@if (TempData["MensagemSucesso"] is string mensagem)
+{
+    <div class="alert alert-success" role="alert">@mensagem</div>
+}
+
+<div class="row mt-4">
+    <div class="col-md-8 col-lg-7">
+        <div class="card perfil-card">
+            <div class="card-body p-4">
+                <p class="mb-4">Olá, <strong>@User.Identity?.Name</strong>.</p>
+                <form asp-action="Index" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <div class="mb-3"><label asp-for="Produto" class="form-label"></label><select asp-for="Produto" class="form-select"><option value="">Escolha um produto</option><option>Pastel de nata</option><option>Fatia da casa</option><option>Croissant</option><option>Pão rústico</option><option>Queque de limão</option><option>Bolo por encomenda</option></select><span asp-validation-for="Produto" class="text-danger"></span></div>
+                    <div class="mb-3"><label asp-for="Quantidade" class="form-label"></label><input asp-for="Quantidade" class="form-control" min="1" max="50" /><span asp-validation-for="Quantidade" class="text-danger"></span></div>
+                    <div class="mb-3"><label asp-for="DataLevantamento" class="form-label"></label><input asp-for="DataLevantamento" class="form-control" min="@DateTime.Today.ToString("yyyy-MM-dd")" /><span asp-validation-for="DataLevantamento" class="text-danger"></span></div>
+                    <div class="mb-4"><label asp-for="Observacoes" class="form-label"></label><textarea asp-for="Observacoes" class="form-control" rows="4" placeholder="Ex.: sem açúcar, mensagem no bolo..."></textarea><span asp-validation-for="Observacoes" class="text-danger"></span></div>
+                    <button type="submit" class="btn btn-pastelaria">Enviar pedido</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
